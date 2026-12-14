@@ -1,0 +1,51 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ShipLog 2026 — Powered by Netlify AI Gateway</title>
+  <style>
+    body{margin:0;font-family:system-ui,sans-serif;background:#071318;color:#ecfeff}
+    .wrap{max-width:820px;margin:32px auto;padding:0 18px}
+    .pill{background:#00ad9f;color:#042f2e;font-weight:800;font-size:.75rem;padding:4px 10px;border-radius:99px}
+    .card{background:#0d2129;border:1px solid #164e63;border-radius:14px;padding:22px;margin-top:16px}
+    .tabs{display:flex;gap:10px;margin-bottom:14px}
+    button{background:#00ad9f;color:#042f2e;border:0;border-radius:8px;padding:10px 16px;font-weight:700;cursor:pointer}
+    button.ghost{background:#11303b;color:#cffafe}
+    textarea{width:100%;box-sizing:border-box;background:#061217;color:#f0fdfa;border:1px solid #155e75;border-radius:8px;padding:12px;font-size:.95rem}
+    pre{white-space:pre-wrap;background:#050f14;border:1px solid #164e63;border-radius:8px;padding:14px;margin-top:14px;line-height:1.5}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="pill">NETLIFY UNWRAPPED · NETLIFY AI GATEWAY</span>
+    <h1>ShipLog 2026 — Morning Work Brief &amp; Year in Review</h1>
+    <div class="card">
+      <div class="tabs">
+        <button id="mWork" type="button">Theme 1: Work Tools (Morning Standup)</button>
+        <button id="mYear" type="button" class="ghost">Theme 2: Year in Review (2026 Recap)</button>
+      </div>
+      <textarea id="notes" rows="5">Shipped 5 AI &amp; real-time software projects, deployed serverless web apps on Netlify, built QNX 8.0 developer tools, and automated procurement &amp; esports reflex workflows.</textarea>
+      <div style="margin-top:12px"><button id="genBtn" type="button">Generate with Netlify AI Gateway</button></div>
+      <pre id="out">Click "Generate with Netlify AI Gateway" to synthesize your brief.</pre>
+    </div>
+  </div>
+  <script>
+    let mode = "work";
+    const w = document.getElementById("mWork"), y = document.getElementById("mYear");
+    w.onclick = () => { mode = "work"; w.className = ""; y.className = "ghost"; };
+    y.onclick = () => { mode = "review"; y.className = ""; w.className = "ghost"; };
+    document.getElementById("genBtn").onclick = async () => {
+      const out = document.getElementById("out");
+      out.textContent = "Routing via Netlify AI Gateway...";
+      const res = await fetch("/.netlify/functions/gateway", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ mode, notes: document.getElementById("notes").value })
+      });
+      const data = await res.json();
+      out.textContent = `[${data.provider}]\n\n${data.output}`;
+    };
+  </script>
+</body>
+</html>
